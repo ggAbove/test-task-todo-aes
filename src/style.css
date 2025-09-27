@@ -1,0 +1,188 @@
+@import 'tailwindcss';
+
+/* * Design tokens - переиспользуемые CSS переменные */
+:root {
+  --bg: 248 248 248;
+  --card: 255 255 255;
+  --text: 17 24 39;
+  --muted: 107 114 128;
+  --border: 229 231 235;
+  --primary: 79 70 229; /* indigo-600 */
+  --primary-contrast: 255 255 255;
+  --success: 22 163 74; /* green-600 */
+  --warning: 202 138 4; /* amber-600 */
+  --danger: 220 38 38; /* red-600 */
+}
+
+/* * Base styles */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--text));
+  background-color: rgb(var(--bg));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* * Переиспользуемые анимации */
+@keyframes modalBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* * Кастомные анимации для модальных окон */
+.animate-modal-backdrop-fade-in {
+  animation: modalBackdropFadeIn 0.1s ease-out;
+}
+
+.animate-modal-slide-in {
+  animation: modalSlideIn 0.1s ease-out;
+}
+
+/* * Переиспользуемые утилитарные классы */
+.muted {
+  color: rgb(var(--muted));
+}
+
+/* * Status badges - переиспользуемые стили */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.status-badge .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+.status-todo {
+  background: rgba(107, 114, 128, 0.12);
+  color: rgb(31, 41, 55);
+}
+
+.status-todo .dot {
+  background: rgb(107, 114, 128);
+}
+
+.status-in-progress {
+  background: rgba(202, 138, 4, 0.12);
+  color: rgb(120, 53, 15);
+}
+
+.status-in-progress .dot {
+  background: rgb(202, 138, 4);
+}
+
+.status-done {
+  background: rgba(22, 163, 74, 0.12);
+  color: rgb(20, 83, 45);
+}
+
+.status-done .dot {
+  background: rgb(22, 163, 74);
+}
+
+/* * Мобильные улучшения */
+@media (max-width: 640px) {
+  /* * Улучшенные размеры кнопок для touch-интерфейса */
+  button,
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* * Улучшенные поля ввода */
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    font-size: 16px; /* * Предотвращает зум на iOS */
+  }
+
+  /* * Улучшенные отступы для мобильных устройств */
+  .mobile-spacing {
+    padding: 0.75rem;
+  }
+
+  /* * Адаптивные сетки */
+  .mobile-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  /* * Улучшенная типографика для мобильных */
+  .mobile-text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* * Компактные карточки */
+  .mobile-card {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* * Улучшенные модальные окна */
+  .mobile-modal {
+    margin: 0.75rem;
+    max-height: calc(100vh - 1.5rem);
+  }
+
+  /* * Адаптивные флекс-контейнеры */
+  .mobile-flex {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* * Улучшенные статус-бейджи */
+  .status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* * Компактные иконки */
+  .mobile-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* * Дополнительные улучшения для очень маленьких экранов */
+@media (max-width: 375px) {
+  .mobile-spacing {
+    padding: 0.5rem;
+  }
+
+  .mobile-text {
+    font-size: 0.8125rem;
+  }
+
+  .mobile-card {
+    padding: 0.5rem;
+  }
+}
